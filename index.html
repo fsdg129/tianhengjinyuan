@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beijing Tianheng Jinyuan Technology Co., Ltd.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0f0f;
+      --paper: #f8f5ef;
+      --gold: #b8945a;
+      --muted: #7a7469;
+      --border: #ddd8ce;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 4rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 88vh;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-left {
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 0.3rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hero-cta:hover { color: var(--gold); border-color: var(--gold); }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem;
+      background: #f0ebe1;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-emblem {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .emblem-cn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .emblem-year {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── SECTION BASE ── */
+    section { border-bottom: 1px solid var(--border); }
+    .section-inner { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 120px;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .service-item {
+      padding: 2.4rem 2rem;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .service-item:last-child { border-right: none; }
+    .service-item:hover { background: #f0ebe1; }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+    .service-title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+    .about-body { font-size: 0.95rem; color: var(--muted); line-height: 1.9; }
+    .about-body p + p { margin-top: 1.2rem; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat-item { border-top: 1px solid var(--border); padding-top: 1.2rem; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .contact-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+    .contact-intro { font-size: 0.95rem; color: var(--muted); max-width: 40ch; line-height: 1.8; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 2rem; justify-content: center; }
+    .contact-row { display: flex; flex-direction: column; gap: 0.3rem; }
+    .contact-key {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .contact-val { font-size: 0.95rem; color: var(--ink); }
+    .contact-val a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .contact-val a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.4rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag    { animation: fadeUp 0.6s ease both; }
+    .hero-title  { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-desc   { animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-cta    { animation: fadeUp 0.6s 0.3s ease both; }
+    .hero-emblem { animation: fadeUp 0.8s 0.2s ease both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.6rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 4rem 1.6rem; border-right: none; }
+      .hero-right { min-height: 280px; }
+      .section-inner { padding: 4rem 1.6rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 0.6rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">THJY Technology</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Est. 2026 · Beijing, China</p>
+      <h1 class="hero-title">Software<br>Built for the<br><em>Future</em></h1>
+      <p class="hero-desc">
+        Beijing Tianheng Jinyuan Technology Co., Ltd. delivers thoughtful software solutions — from custom development to digital consulting — for businesses ready to grow.
+      </p>
+      <a class="hero-cta" href="#contact">Get in touch →</a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-emblem">
+        <span class="emblem-cn">天衡晋远</span>
+        <span class="emblem-year">Beijing · Technology · 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-label">What we do</p>
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="service-num">01</div>
+          <h3 class="service-title">Software Development</h3>
+          <p class="service-desc">Custom web and mobile applications built with modern technologies, tailored to your business requirements.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-num">02</div>
+          <h3 class="service-title">Software Sales & Outsourcing</h3>
+          <p class="service-desc">Licensed software solutions and flexible outsourcing services to extend your team's capabilities.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-num">03</div>
+          <h3 class="service-title">IT Consulting & Data Services</h3>
+          <p class="service-desc">Strategic technology consulting and data processing services to help organizations make better decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label">About us</p>
+      <div class="about-grid">
+        <div>
+          <h2 class="about-title">Technology with Purpose</h2>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Client Focus</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">CN</div>
+              <div class="stat-label">Beijing Registered</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-body">
+          <p>Beijing Tianheng Jinyuan Technology Co., Ltd. (北京天衡晋远科技有限公司) is a technology company registered in Beijing, China, specializing in software development and digital services.</p>
+          <p>We work with clients across industries to design, build, and maintain software products that solve real problems. Our team brings together expertise in web development, mobile applications, system architecture, and IT consulting.</p>
+          <p>Headquartered in Haidian District — the heart of Beijing's technology corridor — we are positioned to serve both domestic and international clients with precision and care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">Contact</p>
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-heading">Let's Work Together</h2>
+          <p class="contact-intro">Interested in working with us or have a project in mind? Reach out and we'll get back to you promptly.</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-row">
+            <span class="contact-key">Email</span>
+            <span class="contact-val"><a href="mailto:developer@tianhengjinyuan.com">developer@tianhengjinyuan.com</a></span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-key">Address</span>
+            <span class="contact-val">Room 4164, Building 4, No.123 Zhongguancun East Road,<br>Haidian District, Beijing 100190, China</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-key">Legal Name</span>
+            <span class="contact-val">Beijing Tianheng Jinyuan Technology Co., Ltd.<br>北京天衡晋远科技有限公司</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Beijing Tianheng Jinyuan Technology Co., Ltd.</span>
+    <span>北京天衡晋远科技有限公司</span>
+  </footer>
+
+</body>
+</html>
